@@ -2,7 +2,8 @@
 
 export function CtfButton({ label }: { label: string }) {
   const tryCtf = () => {
-    document.getElementById("terminal")?.scrollIntoView({ behavior: "smooth", block: "center" });
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.getElementById("terminal")?.scrollIntoView({ behavior: reduced ? "instant" : "smooth", block: "center" });
     window.dispatchEvent(new CustomEvent("emitech:run", { detail: "ctf" }));
   };
 

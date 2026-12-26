@@ -12,8 +12,6 @@ import "../globals.css";
 import { site } from "@/data/site";
 import { isLocale, locales } from "@/i18n/config";
 import { dictionaries } from "@/i18n/dictionaries";
-import { Background } from "@/components/Background";
-import { Intro } from "@/components/Intro";
 
 const base =
   process.env.NEXT_PUBLIC_SITE_URL ||
@@ -58,9 +56,6 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 };
 
-/** Pose `intro-pending` avant l'affichage (une fois par session, pas si l'animation est réduite, pas sur un lien ancré). */
-const INTRO_SCRIPT = `(function(){try{var d=document.documentElement;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(!location.hash&&!sessionStorage.getItem('emitech-intro'))d.classList.add('intro-pending')}catch(e){}})()`;
-
 export default async function RootLayout({ children, params }: Props) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
@@ -76,16 +71,11 @@ export default async function RootLayout({ children, params }: Props) {
   };
   return (
     <html lang={t.htmlLang} translate="no" suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
-      </head>
       <body suppressHydrationWarning>
         <a className="skip-link" href="#contenu">
           {t.skip}
         </a>
-        <Background />
         {children}
-        <Intro />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
     </html>

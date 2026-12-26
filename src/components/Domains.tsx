@@ -113,11 +113,11 @@ export function Domains({ t, photos }: { t: Dict["domains"]; photos: Photo[] }) 
           <div className="domain-panel" key={d.id} role="tabpanel" id={`panel-${d.id}`} aria-labelledby={`tab-${d.id}`}>
             <h3>{copy.title}</h3>
             <p>{copy.text}</p>
-            <div className="panel-media">
+            <div className={photos[index].src ? "panel-media" : "panel-media single"}>
               <div className="artifact">
                 <Artifact kind={d.artifact} a={t.art} />
               </div>
-              <PhotoSlot photo={photos[index]} sizes="(min-width: 860px) 320px, 92vw" />
+              {photos[index].src && <PhotoSlot photo={photos[index]} sizes="(min-width: 860px) 320px, 92vw" />}
             </div>
           </div>
         </div>

@@ -182,7 +182,10 @@ export function Terminal({ t }: { t: T }) {
   );
 
   useEffect(() => {
-    const onRun = (e: Event) => run(String((e as CustomEvent).detail ?? ""));
+    const onRun = (e: Event) => {
+      run(String((e as CustomEvent).detail ?? ""));
+      requestAnimationFrame(() => inputRef.current?.focus({ preventScroll: true }));
+    };
     window.addEventListener("emitech:run", onRun);
     return () => window.removeEventListener("emitech:run", onRun);
   }, [run]);

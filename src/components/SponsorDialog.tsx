@@ -5,7 +5,7 @@ import { mailto } from "@/data/site";
 import { fmt } from "@/i18n/config";
 import type { Dict } from "@/i18n/dictionaries";
 
-type Status = "idle" | "sending" | "sent" | "mail" | "error";
+type Status = "idle" | "sending" | "sent" | "mail" | "draft" | "error";
 type Payload = {
   organisation: string;
   contact: string;
@@ -45,11 +45,13 @@ export function SponsorDialog({ t }: { t: Dict["sponsor"] }) {
   const pressedOnBackdrop = useRef(false);
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
+  const [draft, setDraft] = useState("");
 
   useEffect(() => {
     const open = () => {
       setStatus("idle");
       setError("");
+      setDraft("");
       if (ref.current && !ref.current.open) ref.current.showModal();
     };
     window.addEventListener("emitech:sponsor", open);
@@ -86,12 +88,16 @@ export function SponsorDialog({ t }: { t: Dict["sponsor"] }) {
       }
       if (res.status === 503) {
         // Pas de destination configurée côté serveur : on se rabat sur l'e-mail du club s'il existe.
-        const href = mailto(fmt(t.mailSubject, { org: payload.organisation }), summary(payload, t.summary));
+        const message = summary(payload, t.summary);
+        const href = mailto(fmt(t.mailSubject, { org: payload.organisation }), message);
         if (href) {
           window.location.href = href;
           setStatus("mail");
           return;
         }
+        setDraft(message);
+        setStatus("draft");
+        return;
       }
       const body = (await res.json().catch(() => ({}))) as { error?: string };
       setError(body.error === "invalid" ? t.errInvalid : t.errServer);
@@ -128,7 +134,17 @@ export function SponsorDialog({ t }: { t: Dict["sponsor"] }) {
         </button>
       </div>
 
-      {done ? (
+      {status === "draft" ? (
+        <div className="dialog-done" role="status">
+          <h3>{t.draftTitle}</h3>
+          <p>{t.draftText}</p>
+          <a className="btn btn-primary" download="EMI-Tech.txt"
+            href={`data:text/plain;charset=utf-8,${encodeURIComponent(draft)}`}>
+            {t.download}
+          </a>
+          <button type="button" className="btn btn-ghost" onClick={close}>{t.done}</button>
+        </div>
+      ) : done ? (
         <div className="dialog-done" role="status">
           <h3>{status === "sent" ? t.sentTitle : t.mailTitle}</h3>
           <p>{status === "sent" ? t.sentText : t.mailText}</p>
