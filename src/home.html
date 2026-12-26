@@ -1,0 +1,169 @@
+<a href="#contenu" class="skip-link">{{t.skip}}</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="#top" (click)="menu.set(false)">
+      <img class="brand-logo" src="/images/emitech-logo.png" [alt]="t.nav.logo">
+    </a>
+    <div class="header-right">
+      <nav id="menu" class="nav" [class.open]="menu()" [attr.aria-label]="t.nav.label">
+        @for (id of nav; track id) {
+          <a href="#{{id}}" (click)="menu.set(false)">{{t.nav.links[id]}}</a>
+        }
+        <a class="btn btn-primary nav-cta-menu" href="#rejoindre" (click)="menu.set(false)">{{t.nav.cta}}</a>
+      </nav>
+      <div class="header-actions">
+        <a class="lang-switch" [href]="fr ? '/en' : '/fr'" [attr.aria-label]="t.nav.switchLabel">{{t.nav.switchText}}</a>
+        <a class="btn btn-primary nav-cta" href="#rejoindre" (click)="menu.set(false)">{{t.nav.cta}}</a>
+      </div>
+    </div>
+    <button class="menu-toggle" aria-controls="menu" [attr.aria-expanded]="menu()" (click)="menu.update(v => !v)">
+      <span class="sr-only">{{menu() ? t.nav.closeMenu : t.nav.openMenu}}</span>
+      <span class="menu-bars"></span>
+    </button>
+  </div>
+</header>
+<main id="contenu">
+  <section class="hero" id="top">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1>
+            @if (fr) { Le club<br><em>informatique</em><br>de l’EMI. }
+            @else { EMI’s<br><em>computing</em><br>club. }
+          </h1>
+          <p class="lead">{{t.hero.lead}}</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#rejoindre">{{t.hero.join}} ↗</a>
+            <a class="btn btn-ghost" href="#evenements">{{fr ? 'Voir le programme' : 'View programme'}} ↓</a>
+          </div>
+        </div>
+        <!-- Emplacement réservé au futur visuel du club. -->
+        <div class="hero-visual" aria-hidden="true"></div>
+      </div>
+      <dl class="season-stats">
+        <div><dt>{{fr ? 'semaines de formation' : 'weeks of training'}}</dt><dd>16</dd></div>
+        <div><dt>{{fr ? 'séances par semaine' : 'sessions per week'}}</dt><dd>3</dd></div>
+        <div><dt>{{fr ? 'compétitions CTF' : 'CTF competitions'}}</dt><dd>2</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section id="domaines" class="section section-raised">
+    <div class="container">
+      <div class="split-head"><h2>{{t.domains.title}}</h2><p class="prose">{{t.domains.intro}}</p></div>
+      <div class="domains">
+        <div #tabs class="domain-tabs" role="tablist" [attr.aria-label]="t.domains.tablist" (keydown)="moveTab($event)">
+          @for (id of domains; track id; let i = $index) {
+            <button role="tab" id="tab-{{id}}" [attr.aria-selected]="selected() === i"
+              [attr.aria-controls]="'panel-'+id" [tabIndex]="selected() === i ? 0 : -1"
+              (click)="selected.set(i)">{{t.domains.items[id].label}}</button>
+          }
+        </div>
+        @for (id of domains; track id; let i = $index) {
+          <div class="domain-panel" role="tabpanel" id="panel-{{id}}" [attr.aria-labelledby]="'tab-'+id" [hidden]="selected() !== i">
+            <h3>{{t.domains.items[id].title}}</h3>
+            <p>{{t.domains.items[id].text}}</p>
+            @if (id === 'cyber') { <button class="btn btn-ghost" (click)="terminal().challenge()">{{t.events.cta}}</button> }
+            @else { <a class="text-link" href="#rejoindre">{{t.hero.join}} ↗</a> }
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+  <section id="evenements" class="section">
+    <div class="container">
+      <div class="split-head">
+        <h2>Programme 2026–2027</h2>
+        <p class="prose">{{fr ? 'Les dates exactes des compétitions seront annoncées par le club.' : 'The club will announce the exact competition dates.'}}</p>
+      </div>
+      @for (event of events; track event[0]) {
+        <details class="agenda">
+          <summary><span>{{event[0]}}</span><strong>{{event[1]}}</strong><span>{{event[2]}}</span></summary>
+          <div class="agenda-detail"><p>{{event[3]}}</p><a class="text-link" href="#rejoindre">{{t.hero.join}} ↗</a></div>
+        </details>
+      }
+      <div class="actions"><button class="btn btn-primary" (click)="terminal().challenge()">{{t.events.cta}}</button></div>
+    </div>
+  </section>
+  <section class="section terminal-section section-raised" id="terminal-demo">
+    <div class="container terminal-layout">
+      <div class="prose">
+        <h2>{{t.terminalSection.title}}</h2>
+        <p>{{t.terminalSection.before}} <code>help</code> {{t.terminalSection.middle}} <code>ctf</code> {{t.terminalSection.after}}</p>
+      </div>
+      <emi-terminal [t]="t.terminal"/>
+    </div>
+  </section>
+  <section id="club" class="section">
+    <div class="container">
+      <div class="split-head">
+        <h2>{{t.about.title}}</h2>
+        <div class="prose"><p>{{t.about.p1}}</p><p>{{t.about.p2}}</p></div>
+      </div>
+      <figure class="lineage" [attr.aria-label]="t.about.lineage">
+        <div class="lineage-from">
+          <span><img src="/images/omnitech.png" alt="">OMNITECH</span>
+          <span><img src="/images/itacademi.png" alt="">ITAcadEMI</span>
+        </div>
+        <svg class="lineage-link" viewBox="0 0 64 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 26 H32 V50 H64 M0 74 H32 V50" fill="none" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        <div class="lineage-to"><img src="/images/emitech-logo.png" alt="EMI Tech"></div>
+      </figure>
+      <dl class="verbs">
+        @for (item of t.about.verbs; track item[0]) { <div><dt>{{item[0]}}</dt><dd>{{item[1]}}</dd></div> }
+      </dl>
+    </div>
+  </section>
+  <section id="bureau" class="section section-deep">
+    <div class="container split-head">
+      <h2>{{t.bureau.title}}</h2>
+      <div class="prose"><p>{{t.bureau.p1}}</p><p>{{t.bureau.p2}}</p><a class="text-link" href="#rejoindre">{{t.hero.join}} ↗</a></div>
+    </div>
+  </section>
+  <section id="partenaires" class="section">
+    <div class="container">
+      <div class="split-head"><h2>{{t.partners.title}}</h2><p class="prose">{{t.partners.intro}}</p></div>
+      <ul class="partner-list">
+        @for (item of t.partners.items; track item[0]) {
+          <li><span class="partner-kind">{{item[0]}}</span><h3>{{item[1]}}</h3><p>{{item[2]}}</p></li>
+        }
+      </ul>
+      <div class="partner-cta"><p>{{t.partners.cta}}</p><button class="btn btn-primary" (click)="sponsor().open()">{{t.partners.button}}</button></div>
+      <emi-sponsor [t]="t.sponsor"/>
+    </div>
+  </section>
+  <section id="rejoindre" class="section join">
+    <div class="container">
+      <div class="join-panel">
+        <h2>{{t.join.title}}</h2>
+        <p>{{fr ? 'Retrouve le bureau d’EMI Tech sur le campus pour connaître les modalités d’adhésion.' : 'Meet the EMI Tech board on campus to ask about membership.'}}</p>
+        @if (site.email) { <a class="btn btn-primary" [href]="'mailto:'+site.email">{{t.join.write}}</a> }
+      </div>
+    </div>
+  </section>
+</main>
+<footer id="contact" class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><img src="/images/emitech-logo.png" alt="EMI Tech" class="footer-logo"><p>{{t.school}}</p></div>
+      <nav [attr.aria-label]="t.footer.nav">
+        <h2 class="footer-title">{{t.footer.explore}}</h2>
+        <ul class="footer-list">
+          @for (id of nav; track id) { @if (id !== 'contact') { <li><a href="#{{id}}">{{t.nav.links[id]}}</a></li> } }
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer-title">{{fr ? 'Nos réseaux' : 'Social media'}}</h2>
+        <ul class="footer-list social">
+          @for (link of links; track link[0]) {
+            <li>
+              @if (link[1]) { <a [href]="link[1]" target="_blank" rel="noopener noreferrer">{{link[0]}} ↗</a> }
+              @else { <span>{{link[0]}} · {{fr ? 'Lien à venir' : 'Link pending'}}</span> }
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 EMI Tech</span><a href="#top">{{t.footer.top}} ↑</a></div>
+  </div>
+</footer>

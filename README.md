@@ -1,13 +1,15 @@
 # EMI Tech
 
-Site du club EMI Tech (École Mohammadia d'Ingénieurs, Rabat). Next.js (App Router) + TypeScript, sans dépendance UI.
+Site bilingue du club de l’École Mohammadia d’Ingénieurs, développé avec Angular 21 et TypeScript. Le serveur Express sert les pages et l’API de partenariat.
 
-## Démarrage
+## Lancer le projet
 
-Avec Node.js 22 et npm, lancer `npm ci` puis `npm run dev`. Ouvrir http://localhost:3000/fr ou http://localhost:3000/en. Pour valider la version de production, lancer `npm run lint` et `npm run build`, puis `npm start`.
+Utiliser Node.js 24 et npm. Exécuter `npm ci`, `npm run build`, puis `npm start`. Ouvrir http://127.0.0.1:3000/fr ou http://127.0.0.1:3000/en. Pour travailler sur les composants, lancer `npm run dev` dans un autre terminal. Le serveur de développement transmet les requêtes API au serveur local sur le port 3000.
 
-## Publication
+## Personnaliser le site
 
-Copier `.env.example` vers `.env.local` et renseigner les coordonnées officielles et l’URL publique avant compilation. Laisser les champs inconnus vides. Sans adresse e-mail, la page d’adhésion oriente vers le bureau sur le campus. Le formulaire de partenariat utilise le webhook côté serveur, puis l’e-mail si le webhook est absent. Sans destination, le visiteur peut télécharger sa demande pour la transmettre lui-même.
-
-Les dates et descriptions des compétitions se trouvent dans `src/components/Events.tsx`. Les membres, projets et partenaires se configurent dans `src/data/site.ts`. Les autres textes français et anglais sont dans `src/i18n/dictionaries.ts`.
+- Dans `src/data/site.ts`, renseigner les URL complètes de LinkedIn et Instagram et l’adresse publique du club. Recompiler après toute modification.
+- Dans `src/home.html`, l’élément `hero-visual` réserve la colonne de droite. Pour y ajouter un visuel, déposer le fichier dans `public/images` et insérer une balise `img` avec un texte alternatif adapté. Retirer `aria-hidden` si le visuel apporte une information.
+- Les logos des deux clubs fondateurs proviennent de la présentation 2026–2027. Les fichiers dans `public/images` peuvent être remplacés par les originaux en haute résolution.
+- Les traductions se trouvent dans `src/i18n/dictionaries.ts` et les dates des compétitions dans `src/main.ts`.
+- Définir `SPONSOR_WEBHOOK_URL` dans l’environnement du serveur pour recevoir les demandes de partenariat. Sans webhook, le formulaire prépare un e-mail si une adresse est configurée ou propose un fichier texte à télécharger.

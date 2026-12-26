@@ -1,25 +1,29 @@
 {
   "name": "emitech",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "dev": "ng serve",
+    "build": "ng build",
+    "start": "node server.mjs",
     "lint": "tsc --noEmit"
   },
   "dependencies": {
+    "@angular/core": "^21.2.0",
+    "@angular/common": "^21.2.0",
+    "@angular/platform-browser": "^21.2.0",
+    "@angular/compiler": "^21.2.0",
     "@fontsource/chakra-petch": "^5.2.0",
     "@fontsource/ibm-plex-sans": "^5.2.0",
     "@fontsource/jetbrains-mono": "^5.2.0",
-    "next": "^16.4.6",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "rxjs": "^7.8.2",
+    "tslib": "^2.8.1",
+    "express": "^5.2.1"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0",
-    "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0",
-    "typescript": "^5.6.0"
+    "@angular/build": "^21.2.0",
+    "@angular/cli": "^21.2.0",
+    "@angular/compiler-cli": "^21.2.0",
+    "typescript": "~5.9.3"
   }
 }

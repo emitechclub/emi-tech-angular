@@ -39,20 +39,7 @@ const fr = {
     domains: "Voir les domaines",
   },
 
-  carousel: {
-    region: "Photos du club",
-    slide: "{i} sur {n}",
-    bar: "Photo {i} sur {n} : {label}",
-    prev: "Photo précédente",
-    next: "Photo suivante",
-    pause: "Mettre le défilement en pause",
-    play: "Relancer le défilement",
-  },
 
-  marquee: {
-    label: "Apprendre, pratiquer, innover, partager",
-    words: ["Apprendre", "Pratiquer", "Innover", "Partager", "EMI Tech"],
-  },
 
   terminalSection: {
     title: "Un défi caché dans le site.",
@@ -127,16 +114,6 @@ const fr = {
     },
   },
 
-  projects: {
-    title: "De l'idée au prototype.",
-    intro:
-      "Les réalisations des membres : prototypes, applications, outils. C'est la meilleure preuve de ce que la communauté sait construire.",
-    emptyTitle: "Le premier projet publié sera peut-être le vôtre.",
-    emptyText: "Vous construisez quelque chose ? Présentez-le au bureau pour qu'il rejoigne cette page.",
-    emptyCta: "Présenter un projet",
-    view: "Voir le projet",
-    mailSubject: "Présenter un projet à EMI Tech",
-  },
 
   events: {
     title: "Le prochain défi vous attend.",
@@ -148,10 +125,6 @@ const fr = {
     cta: "Essayer un premier défi",
   },
 
-  gallery: {
-    title: "Le club en images.",
-    intro: "Ateliers, compétitions, rencontres : ce que fait la communauté, vu de l'intérieur.",
-  },
 
   partners: {
     title: "Faisons grandir les possibles.",
@@ -263,27 +236,6 @@ const fr = {
   },
 
   /** Texte alternatif et légende de chaque photo (clé = nom du fichier dans public/images/). */
-  photos: {
-    "bureau-emitech.jpg": {
-      alt: "Les membres du bureau d'EMI Tech devant un bâtiment de l'École Mohammadia d'Ingénieurs",
-      label: "Le bureau d'EMI Tech",
-    },
-    "campus-emi.jpg": { alt: "Le campus de l'École Mohammadia d'Ingénieurs à Rabat", label: "Le campus de l'EMI, à Rabat" },
-    "atelier-club.jpg": { alt: "Des membres du club pendant un atelier", label: "Un atelier du club" },
-    "communaute.jpg": { alt: "Des membres d'EMI Tech réunis sur le campus", label: "La communauté EMI Tech" },
-    "evenement-ctf.jpg": { alt: "Des participants pendant un CTF", label: "Un CTF du club" },
-    "galerie-1.jpg": { alt: "Un moment fort du club", label: "Un moment fort du club" },
-    "galerie-2.jpg": { alt: "Un atelier de programmation", label: "Atelier" },
-    "galerie-3.jpg": { alt: "Une compétition CTF", label: "Compétition" },
-    "galerie-4.jpg": { alt: "Une conférence", label: "Conférence" },
-    "galerie-5.jpg": { alt: "Une réunion du bureau", label: "Le bureau au travail" },
-    "galerie-6.jpg": { alt: "Une rencontre avec des partenaires", label: "Rencontre avec des partenaires" },
-    "galerie-7.jpg": { alt: "Les membres du club ensemble", label: "Les membres ensemble" },
-    "domaine-dev.jpg": { alt: "Des membres qui programment ensemble", label: "Atelier de développement" },
-    "domaine-cyber.jpg": { alt: "Des membres pendant un challenge de cybersécurité", label: "Challenge de cybersécurité" },
-    "domaine-ia.jpg": { alt: "Des membres autour d'un projet d'intelligence artificielle", label: "Projet d'IA" },
-    "domaine-evenements.jpg": { alt: "Des membres lors d'un événement du club", label: "Événement du club" },
-  } as Record<string, { alt: string; label: string }>,
 };
 
 export type Dict = typeof fr;
@@ -326,20 +278,7 @@ const en: Dict = {
     domains: "Explore our fields",
   },
 
-  carousel: {
-    region: "Club photos",
-    slide: "{i} of {n}",
-    bar: "Photo {i} of {n}: {label}",
-    prev: "Previous photo",
-    next: "Next photo",
-    pause: "Pause the slideshow",
-    play: "Resume the slideshow",
-  },
 
-  marquee: {
-    label: "Learn, practise, innovate, share",
-    words: ["Learn", "Practise", "Innovate", "Share", "EMI Tech"],
-  },
 
   terminalSection: {
     title: "A challenge hidden in the site.",
@@ -414,16 +353,6 @@ const en: Dict = {
     },
   },
 
-  projects: {
-    title: "From idea to prototype.",
-    intro:
-      "What our members build: prototypes, apps, tools. It is the best proof of what the community can create.",
-    emptyTitle: "The first published project might be yours.",
-    emptyText: "Building something? Show it to the board so it can join this page.",
-    emptyCta: "Submit a project",
-    view: "View the project",
-    mailSubject: "Submit a project to EMI Tech",
-  },
 
   events: {
     title: "The next challenge awaits you.",
@@ -435,10 +364,6 @@ const en: Dict = {
     cta: "Try a first challenge",
   },
 
-  gallery: {
-    title: "The club in pictures.",
-    intro: "Workshops, competitions, meetups: what the community does, seen from the inside.",
-  },
 
   partners: {
     title: "Let's grow what's possible.",
@@ -549,27 +474,6 @@ const en: Dict = {
     notFound: "command not found: {cmd}. Type help.",
   },
 
-  photos: {
-    "bureau-emitech.jpg": {
-      alt: "The members of the EMI Tech board in front of a building of the Mohammadia School of Engineers",
-      label: "The EMI Tech board",
-    },
-    "campus-emi.jpg": { alt: "The campus of the Mohammadia School of Engineers in Rabat", label: "The EMI campus, in Rabat" },
-    "atelier-club.jpg": { alt: "Club members during a workshop", label: "A club workshop" },
-    "communaute.jpg": { alt: "EMI Tech members gathered on campus", label: "The EMI Tech community" },
-    "evenement-ctf.jpg": { alt: "Participants during a CTF", label: "A club CTF" },
-    "galerie-1.jpg": { alt: "A highlight of the club", label: "A club highlight" },
-    "galerie-2.jpg": { alt: "A programming workshop", label: "Workshop" },
-    "galerie-3.jpg": { alt: "A CTF competition", label: "Competition" },
-    "galerie-4.jpg": { alt: "A talk", label: "Talk" },
-    "galerie-5.jpg": { alt: "A board meeting", label: "The board at work" },
-    "galerie-6.jpg": { alt: "A meeting with partners", label: "Meeting with partners" },
-    "galerie-7.jpg": { alt: "The club members together", label: "The members together" },
-    "domaine-dev.jpg": { alt: "Members programming together", label: "Development workshop" },
-    "domaine-cyber.jpg": { alt: "Members during a cybersecurity challenge", label: "Cybersecurity challenge" },
-    "domaine-ia.jpg": { alt: "Members working on an artificial intelligence project", label: "AI project" },
-    "domaine-evenements.jpg": { alt: "Members at a club event", label: "Club event" },
-  },
 };
 
 export const dictionaries: Record<Locale, Dict> = { fr, en };
